@@ -4,7 +4,7 @@
   "description": "API para gerenciar pedidos das mesas de um restaurante",
   "main": "src/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx --watch src/server.ts",
     "knex": "node --import tsx ./node_modules/knex/bin/cli.js"
   },
   "author": "Lucas Moura",
