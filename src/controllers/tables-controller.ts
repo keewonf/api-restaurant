@@ -1,0 +1,22 @@
+import type { NextFunction, Request, Response } from "express";
+import { knex } from "@/database/knex";
+import { AppError } from "@/utils/AppError";
+import { z } from "zod";
+
+class TablesController {
+  async index(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { table_number } = req.query;
+      const tables = await knex<TableRepository>("tables")
+        .select()
+        .orderBy("table_number")
+        .whereLike("table_number", `%${table_number ?? ""}%`);
+
+      return res.json(tables);
+    } catch (error) {
+      next(error);
+    }
+  }
+}
+
+export { TablesController };
